@@ -7,7 +7,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 CLIENT_SECRETS_FILE = Path(__file__).parent / ".secrets/client_secret.json"
 TOKEN_FILE = Path(__file__).parent / ".secrets/token.json"
 
-def login(SCOPES: list[str]) -> oauth2Credentials:
+def getCredentials(SCOPES: list[str]) -> oauth2Credentials:
     """Create new OAuth2 credentials by browser for Google login and caches them."""
     # Create OAuth2 flow using client secrets and API scope, then start local server and open browser
     creds: oauth2Credentials = (
@@ -21,7 +21,7 @@ def login(SCOPES: list[str]) -> oauth2Credentials:
     return creds
 
 
-def getCredentials(SCOPES: list[str], force: bool = False) -> oauth2Credentials:
+def login(SCOPES: list[str], force: bool = False) -> oauth2Credentials:
     """Get valid credentials from file, log in if necessary."""
     if not CLIENT_SECRETS_FILE.exists():
         raise FileNotFoundError("Client secrets file not found. Please get it from Google.")
