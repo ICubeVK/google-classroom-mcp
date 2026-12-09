@@ -14,9 +14,9 @@ def getCourseByID(creds: oauth2Credentials, course_id: str) -> dict[str, str | b
         return None
     
 
-def getCourses(creds: oauth2Credentials):
+def getCourses(creds: oauth2Credentials) -> list[dict[str, str | bool | dict[str, str]]] | None:
     """
-    Prints the list of the courses the user has access to.
+    Returns the list of courses the user has access to.
     """
     try:
         service = build("classroom", "v1", credentials=creds)
@@ -31,10 +31,7 @@ def getCourses(creds: oauth2Credentials):
             page_token = response.get("nextPageToken", None)
             if not page_token:
                 break
-        if not courses:
-            print("No courses found.")
-            return []
         return courses
     except HttpError as error:
         print(f"An error occurred: {error}")
-        return []
+        return None
