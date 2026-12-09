@@ -7,7 +7,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 CLIENT_SECRETS_FILE = Path(__file__).parent / ".secrets/client_secret.json"
 TOKEN_FILE = Path(__file__).parent / ".secrets/token.json"
 
-def getCredentials(SCOPES: list[str]) -> oauth2Credentials:
+def _login(SCOPES: list[str]) -> oauth2Credentials:
     """Create new OAuth2 credentials by browser for Google login and caches them."""
     # Create OAuth2 flow using client secrets and API scope, then start local server and open browser
     creds: oauth2Credentials = (
@@ -28,7 +28,7 @@ def login(SCOPES: list[str], force: bool = False) -> oauth2Credentials:
 
     # Force new login or no cached token?
     if force or not TOKEN_FILE.exists():
-        return login(SCOPES)
+        return _login(SCOPES)
 
     creds: oauth2Credentials = oauth2Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
 
@@ -39,6 +39,6 @@ def login(SCOPES: list[str], force: bool = False) -> oauth2Credentials:
 
     # Token invalid and no refresh token
     if not creds.valid:
-        return login(SCOPES)
+        return _login(SCOPES)
 
     return creds
