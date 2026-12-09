@@ -1,5 +1,5 @@
 from .auth import login
-from .classroom import getCourses, getCourseworks
+from .classroom import getCourseByName, getCourses, getCourseworks
 
 SCOPES = [
     "https://www.googleapis.com/auth/classroom.courses",
@@ -17,7 +17,10 @@ def main() -> None:
         creds, 
         courses[4]["id"],
         True)
-    print(courseworks)
+    if not courseworks:
+        print("No coursework found.")
+        return
+    print(getCourseByName(creds, "huh")["name"])
 
 if __name__ == "__main__":
     main()
