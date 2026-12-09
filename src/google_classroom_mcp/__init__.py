@@ -1,5 +1,5 @@
 from .auth import login
-from .classroom import getCourseByID, getCourses, getCourseworks
+from .classroom import getCourses, getCourseworks
 
 SCOPES = [
     "https://www.googleapis.com/auth/classroom.courses",
@@ -15,7 +15,7 @@ def main() -> None:
         return
     courseworks = getCourseworks(
         creds, 
-        str(courses[4]["id"]),
+        courses[4]["id"],
         True)
     print(courseworks)
 
