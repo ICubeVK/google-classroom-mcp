@@ -16,5 +16,6 @@ wheels/
 # direnv stuff
 .direnv/
 
-# secrets
+# secrets and cache
 .secrets/
+.cache/
