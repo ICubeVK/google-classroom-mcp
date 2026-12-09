@@ -35,3 +35,23 @@ def getCourses(creds: oauth2Credentials) -> list[dict[str, str | bool | dict[str
     except HttpError as error:
         print(f"An error occurred: {error}")
         return None
+
+
+def getCourseworks(creds: oauth2Credentials, course_id: str):
+    """
+    Gets info about all the coursework the user has access to in a course.
+    """
+
+    try:
+        service = build("classroom", "v1", credentials=creds)
+        coursework = (
+            service.courses()
+            .courseWork()
+            .list(courseId=course_id)
+            .execute()
+        )
+        return coursework
+
+    except HttpError as error:
+        print(f"An error occurred: {error}")
+        return None
