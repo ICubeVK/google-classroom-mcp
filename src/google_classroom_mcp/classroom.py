@@ -24,7 +24,7 @@ def getCourseByID(creds: oauth2Credentials, course_id: str) -> Course | None:
     
 
 def getCourses(
-    creds: oauth2Credentials, useCache: bool = True
+    creds: oauth2Credentials, useCache: bool = True, filterState: str = "ACTIVE"
 ) -> list[Course]:
     """
     Returns cached cources if not forced and cache exists, else fetches and caches 
@@ -37,7 +37,12 @@ def getCourses(
     if useCache:
         try:
             with open(COURSES_CACHE_PATH, "r") as f:
-                courses: list[Course] = json.load(f)
+                courses: list[Course] = [
+                    c for c in json.load(f) if c["courseState"] == filterState
+                ]
+            if not courses:
+                _ = getCourses(creds, False, "")
+                return getCourses(creds)
         except FileNotFoundError:
             return getCourses(creds, False)
     else:
@@ -46,15 +51,15 @@ def getCourses(
 
         while True:
             response = (
-                service.courses().list(pageToken=page_token, pageSize=100).execute()
+                service.courses().list(pageToken=page_token, pageSize=100, courseStates=filterState).execute()
             )
             courses.extend(response.get("courses", []))
             page_token = response.get("nextPageToken", None)
             if not page_token:
                 break
 
-    with open(COURSES_CACHE_PATH, "w", encoding="utf-8") as f:
-        json.dump(courses, f, indent=2, ensure_ascii=False)
+        with open(COURSES_CACHE_PATH, "w", encoding="utf-8") as f:
+            json.dump(courses, f, indent=2, ensure_ascii=False)
     
     return courses
 
